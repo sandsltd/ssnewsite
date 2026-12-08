@@ -90,7 +90,7 @@ export async function generateNoteToSelf(context: {
     const anthropic = new Anthropic();
 
     const response = await anthropic.messages.create({
-      model: CONFIG.contentModel,
+      model: CONFIG.contentModel, thinking: CONFIG.contentThinking,
       max_tokens: 512,
       messages: [
         {

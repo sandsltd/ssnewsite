@@ -7,7 +7,10 @@ export const CONFIG = {
   blogContentDir: "content/blog",
 
   // Content generation
-  contentModel: "claude-sonnet-4-5-20250929" as const,
+  contentModel: "claude-sonnet-5-5" as const,
+  // Sonnet 5.5 thinks by default; between_tools keeps the old no-thinking, text-only responses.
+  // Cast because SDK 0.74 types predate between_tools.
+  contentThinking: { type: "between_tools" } as unknown as { type: "disabled" },
   maxBlogWordCount: 1500,
   minBlogWordCount: 1000,
 

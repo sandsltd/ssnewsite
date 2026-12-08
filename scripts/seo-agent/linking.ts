@@ -106,7 +106,7 @@ export async function addInternalLinks(): Promise<LinkingResult> {
     const maxNewLinks = Math.max(1, 5 - totalExisting);
 
     const response = await anthropic.messages.create({
-      model: CONFIG.contentModel,
+      model: CONFIG.contentModel, thinking: CONFIG.contentThinking,
       max_tokens: 4096,
       messages: [
         {

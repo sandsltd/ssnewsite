@@ -312,7 +312,7 @@ async function generateNewTopic(
   const anthropic = new Anthropic();
 
   const response = await anthropic.messages.create({
-    model: CONFIG.contentModel,
+    model: CONFIG.contentModel, thinking: CONFIG.contentThinking,
     max_tokens: 1024,
     messages: [
       {
@@ -486,7 +486,7 @@ heroImage: "${heroImage}"
 ---`;
 
   const response = await anthropic.messages.create({
-    model: CONFIG.contentModel,
+    model: CONFIG.contentModel, thinking: CONFIG.contentThinking,
     max_tokens: 4096,
     messages: [{ role: "user", content: prompt }],
   });
@@ -592,7 +592,7 @@ heroImage: "${heroImage}"
 ---`;
 
   const response = await anthropic.messages.create({
-    model: CONFIG.contentModel,
+    model: CONFIG.contentModel, thinking: CONFIG.contentThinking,
     max_tokens: 4096,
     messages: [{ role: "user", content: prompt }],
   });
